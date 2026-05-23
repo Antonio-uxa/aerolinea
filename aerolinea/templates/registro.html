@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import input_field %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <h3>Registro de cliente</h3>
+    <p class="text-muted">Crea una cuenta para comprar tiquetes de forma autónoma.</p>
+    <form method="post">
+      {{ input_field('Usuario', 'username') }}
+      {{ input_field('Contraseña', 'password', 'password') }}
+      {{ input_field('Confirmar contraseña', 'confirmar', 'password') }}
+      <button class="btn btn-primary" type="submit">Crear cuenta</button>
+      <a class="btn btn-secondary" href="/login">Volver</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

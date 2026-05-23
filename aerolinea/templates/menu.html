@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="mb-4">
+  <h3>Menú principal</h3>
+  <p class="text-muted mb-0">Usuario: {{ username }} | Rol: {{ rol }}</p>
+  <a class="btn btn-sm btn-secondary mt-2" href="/cambiar_password">Cambiar contraseña</a>
+</div>
+
+{% if rol == 'admin' %}
+<div class="list-group">
+  <a class="list-group-item list-group-item-action" href="/admin/vuelos">Ver vuelos</a>
+  <a class="list-group-item list-group-item-action" href="/admin/vuelos/nuevo">Crear vuelo</a>
+  <a class="list-group-item list-group-item-action" href="/admin/pilotos">Gestión de pilotos</a>
+  <a class="list-group-item list-group-item-action" href="/admin/usuarios/nuevo">Crear usuario</a>
+  <a class="list-group-item list-group-item-action" href="/admin/backup">Backup</a>
+  <a class="list-group-item list-group-item-action" href="/ventas">Vender boletos</a>
+  <a class="list-group-item list-group-item-action" href="/ventas/registro">Registro de ventas</a>
+  <a class="list-group-item list-group-item-action" href="/logs">Logs</a>
+</div>
+{% elif rol == 'piloto' %}
+<div class="list-group">
+  <a class="list-group-item list-group-item-action" href="/piloto/vuelos">Mis vuelos</a>
+</div>
+{% elif rol == 'vendedor' %}
+<div class="list-group">
+  <a class="list-group-item list-group-item-action" href="/vendedor/usuarios/nuevo">Crear usuario</a>
+  <a class="list-group-item list-group-item-action" href="/ventas">Vender tiquetes</a>
+  <a class="list-group-item list-group-item-action" href="/ventas/registro">Registro de ventas</a>
+  <a class="list-group-item list-group-item-action" href="/vuelos">Ver vuelos</a>
+</div>
+{% elif rol == 'cliente' %}
+<div class="list-group">
+  <a class="list-group-item list-group-item-action" href="/vuelos">Ver vuelos disponibles</a>
+</div>
+{% else %}
+<div class="alert alert-warning">El usuario no tiene rol asignado</div>
+{% endif %}
+{% endblock %}

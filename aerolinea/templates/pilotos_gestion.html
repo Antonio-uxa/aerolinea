@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Gestión de pilotos</h3>
+
+{% if not pilotos %}
+  <div class="alert alert-light border">No hay pilotos registrados</div>
+{% else %}
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Piloto</th>
+        <th>Disponibilidad</th>
+        <th>Acción</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for piloto in pilotos %}
+      <tr>
+        <td>{{ piloto.id }}</td>
+        <td>{{ piloto.username }}</td>
+        <td>
+          {% if piloto.piloto_disponible == 1 %}
+            <span class="badge bg-success">Disponible</span>
+          {% else %}
+            <span class="badge bg-secondary">No disponible</span>
+          {% endif %}
+        </td>
+        <td>
+          <form method="post" action="/admin/pilotos/{{ piloto.id }}/disponibilidad" class="d-inline">
+            {% if piloto.piloto_disponible == 1 %}
+            <button class="btn btn-sm btn-outline-danger" type="submit">Marcar no disponible</button>
+            {% else %}
+            <button class="btn btn-sm btn-outline-success" type="submit">Marcar disponible</button>
+            {% endif %}
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+{% endblock %}

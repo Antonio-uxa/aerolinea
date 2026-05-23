@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>{{ title }}</h3>
+</div>
+
+{% if mostrar_filtros %}
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-5">
+    <input class="form-control" name="destino" placeholder="Filtrar por destino" value="{{ filtros.destino }}">
+  </div>
+  <div class="col-md-4">
+    <input class="form-control" name="fecha" type="date" value="{{ filtros.fecha }}">
+  </div>
+  <div class="col-md-3">
+    <button class="btn btn-primary w-100" type="submit">Filtrar</button>
+  </div>
+</form>
+{% endif %}
+
+{% if not vuelos %}
+  <div class="alert alert-light border">No hay vuelos registrados</div>
+{% else %}
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        {% if modo == 'piloto' %}
+        <th>ID</th>
+        <th>Destino</th>
+        <th>Fecha</th>
+        <th>Hora</th>
+        <th>Pasajeros</th>
+        <th>Acción</th>
+        {% else %}
+        <th>ID</th>
+        <th>Destino</th>
+        <th>Fecha</th>
+        <th>Hora</th>
+        <th>Capacidad</th>
+        <th>Precio</th>
+        <th>Piloto</th>
+        <th>Estado</th>
+        <th>Cupos</th>
+        <th>Vendidos</th>
+        <th>Total vendido</th>
+        <th>Acción</th>
+        {% endif %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for vuelo in vuelos %}
+      <tr>
+        {% if modo == 'piloto' %}
+        <td>{{ vuelo.id }}</td>
+        <td>{{ vuelo.destino }}</td>
+        <td>{{ vuelo.fecha }}</td>
+        <td>{{ vuelo.hora }}</td>
+        <td>{{ vuelo.vendidos }}</td>
+        <td>
+          <a class="btn btn-sm btn-outline-primary" href="/piloto/vuelos/{{ vuelo.id }}/pasajeros">Pasajeros</a>
+        </td>
+        {% else %}
+        <td>{{ vuelo.id }}</td>
+        <td>{{ vuelo.destino }}</td>
+        <td>{{ vuelo.fecha }}</td>
+        <td>{{ vuelo.hora }}</td>
+        <td>{{ vuelo.capacidad }}</td>
+        <td>{{ '%.2f'|format(vuelo.precio_boleto or 0) }}</td>
+        <td>{{ vuelo.piloto }}</td>
+        <td>
+          {% if vuelo.activo == 1 %}
+            <span class="badge bg-success">Activo</span>
+          {% else %}
+            <span class="badge bg-secondary">Finalizado</span>
+          {% endif %}
+        </td>
+        <td>{{ vuelo.cupos }}</td>
+        <td>{{ vuelo.vendidos }}</td>
+        <td>{{ '%.2f'|format(vuelo.total_vendido or 0) }}</td>
+        <td>
+          {% if modo == 'cliente' %}
+            {% if vuelo.registrado %}
+              <span class="badge bg-success">Registrado</span>
+            {% elif vuelo.cupos > 0 %}
+              <form method="post" action="/vuelos/{{ vuelo.id }}/registrar" class="d-inline">
+                <button class="btn btn-sm btn-primary" type="submit">Registrar</button>
+              </form>
+            {% else %}
+              <span class="text-muted">Sin cupos</span>
+            {% endif %}
+          {% elif modo == 'piloto' %}
+            <a class="btn btn-sm btn-outline-primary" href="/piloto/vuelos/{{ vuelo.id }}/pasajeros">Pasajeros</a>
+          {% elif modo == 'admin' %}
+            <a class="btn btn-sm btn-primary" href="/admin/vuelos/{{ vuelo.id }}/editar">Editar</a>
+            {% if vuelo.activo == 1 %}
+            <form method="post" action="/admin/vuelos/{{ vuelo.id }}/finalizar" class="d-inline" onsubmit="return confirm('¿Marcar este vuelo como finalizado?');">
+              <button class="btn btn-sm btn-warning" type="submit">Finalizar</button>
+            </form>
+            {% endif %}
+            <form method="post" action="/admin/vuelos/{{ vuelo.id }}/eliminar" class="d-inline" onsubmit="return confirm('¿Eliminar este vuelo?');">
+              <button class="btn btn-sm btn-danger" type="submit">Eliminar</button>
+            </form>
+          {% else %}
+            -
+          {% endif %}
+        </td>
+        {% endif %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+{% endblock %}

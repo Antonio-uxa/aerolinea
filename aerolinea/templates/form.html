@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import input_field, select_field, form_buttons %}
+{% block content %}
+<h3>{{ title }}</h3>
+<form method="post">
+  {% for field in fields %}
+    {% if field.type == 'select' %}
+      {{ select_field(field.label, field.name, field.options, field.get('required', true), field.get('selected')) }}
+    {% else %}
+      {{ input_field(field.label, field.name, field.get('input_type', 'text'), field.get('required', true), field.get('step'), field.get('placeholder', ''), field.get('value', '')) }}
+    {% endif %}
+  {% endfor %}
+  {{ form_buttons(submit_label|default('Guardar')) }}
+</form>
+{% endblock %}

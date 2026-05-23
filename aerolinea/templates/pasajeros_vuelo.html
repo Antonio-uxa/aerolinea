@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Pasajeros del vuelo</h3>
+<div class="mb-3">
+  <div><strong>Destino:</strong> {{ vuelo.destino }}</div>
+  <div><strong>Fecha:</strong> {{ vuelo.fecha }}</div>
+  <div><strong>Hora:</strong> {{ vuelo.hora }}</div>
+  <div><strong>Capacidad:</strong> {{ vuelo.capacidad }}</div>
+  <div><strong>Pasajeros registrados:</strong> {{ total }}</div>
+</div>
+
+{% if not pasajeros %}
+  <div class="alert alert-light border">No hay pasajeros registrados</div>
+{% else %}
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Cliente</th>
+        <th>Vendedor</th>
+        <th>Fecha registro</th>
+        <th>Comprobante</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for pasajero in pasajeros %}
+      <tr>
+        <td>{{ pasajero.id }}</td>
+        <td>{{ pasajero.cliente }}</td>
+        <td>{{ pasajero.vendedor }}</td>
+        <td>{{ pasajero.fecha_registro }}</td>
+        <td>{{ pasajero.comprobante }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+{% endblock %}

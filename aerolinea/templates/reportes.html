@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Reportes básicos</h3>
+<div class="row mb-3">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Resumen</h5>
+        <p class="mb-1"><strong>Vuelos registrados:</strong> {{ total_vuelos }}</p>
+        <p class="mb-0"><strong>Boletos vendidos:</strong> {{ total_tiquetes }}</p>
+        <p class="mb-0"><strong>Ventas registradas:</strong> {{ total_ventas }}</p>
+        <p class="mb-0"><strong>Recaudo total:</strong> {{ '%.2f'|format(total_recaudo) }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if not vuelos %}
+  <div class="alert alert-light border">No hay datos para reportar</div>
+{% else %}
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Destino</th>
+        <th>Fecha</th>
+        <th>Hora</th>
+        <th>Piloto</th>
+        <th>Precio</th>
+        <th>Vendidos</th>
+        <th>Recaudo</th>
+        <th>Cupos</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for vuelo in vuelos %}
+      <tr>
+        <td>{{ vuelo.id }}</td>
+        <td>{{ vuelo.destino }}</td>
+        <td>{{ vuelo.fecha }}</td>
+        <td>{{ vuelo.hora }}</td>
+        <td>{{ vuelo.piloto }}</td>
+        <td>{{ '%.2f'|format(vuelo.precio_boleto or 0) }}</td>
+        <td>{{ vuelo.vendidos }}</td>
+        <td>{{ '%.2f'|format(vuelo.total_vendido or 0) }}</td>
+        <td>{{ vuelo.cupos }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+{% endblock %}

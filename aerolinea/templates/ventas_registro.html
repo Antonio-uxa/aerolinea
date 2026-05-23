@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Registro de ventas</h3>
+
+{% if not ventas %}
+  <div class="alert alert-light border">No hay ventas registradas</div>
+{% else %}
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Comprobante</th>
+        <th>Destino</th>
+        <th>Cliente</th>
+        <th>Vendedor</th>
+        <th>Valor comprado</th>
+        <th>Total</th>
+        <th>Fecha</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for venta in ventas %}
+      <tr>
+        <td>{{ venta.id }}</td>
+        <td>{{ venta.comprobante }}</td>
+        <td>{{ venta.destino }}</td>
+        <td>{{ venta.cliente }}</td>
+        <td>{{ venta.vendedor }}</td>
+        <td>{{ '$ {:,.2f}'.format(venta.valor_comprado) }}</td>
+        <td>{{ '$ {:,.2f}'.format(venta.total) }}</td>
+        <td>{{ venta.fecha_venta }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+{% endblock %}

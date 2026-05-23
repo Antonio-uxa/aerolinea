@@ -1,0 +1,36 @@
+{% macro input_field(label, name, type='text', required=true, step=None, placeholder='', value='') %}
+<div class="mb-3">
+  <label class="form-label">{{ label }}</label>
+  <input 
+    class="form-control" 
+    name="{{ name }}" 
+    type="{{ type }}"
+    value="{{ value }}"
+    {% if required %}required{% endif %}
+    {% if step %}step="{{ step }}"{% endif %}
+    {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}
+  >
+</div>
+{% endmacro %}
+
+{% macro select_field(label, name, options, required=true, selected=None) %}
+<div class="mb-3">
+  <label class="form-label">{{ label }}</label>
+  <select class="form-select" name="{{ name }}" {% if required %}required{% endif %}>
+    {% for option in options %}
+      {% if option is mapping %}
+        <option value="{{ option['value'] }}" {% if option['value']|string == selected|string %}selected{% endif %}>{{ option['label'] }}</option>
+      {% elif option is sequence and option|length > 1 %}
+        <option value="{{ option[0] }}" {% if option[0]|string == selected|string %}selected{% endif %}>{{ option[1] }}</option>
+      {% else %}
+        <option value="{{ option }}" {% if option|string == selected|string %}selected{% endif %}>{{ option }}</option>
+      {% endif %}
+    {% endfor %}
+  </select>
+</div>
+{% endmacro %}
+
+{% macro form_buttons(label='Guardar') %}
+<button class="btn btn-primary" type="submit">{{ label }}</button>
+<a href="{{ request.referrer or '/' }}" class="btn btn-secondary">Cancelar</a>
+{% endmacro %}

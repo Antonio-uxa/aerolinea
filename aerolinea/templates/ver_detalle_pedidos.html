@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Detalle Pedidos</h3>
+{% if not detalles %}
+  <div>No hay pedidos registrados</div>
+{% else %}
+  <table class="table">
+    <thead><tr><th>ID</th><th>Usuario</th><th>Cantidad</th><th>Total</th><th>Platos</th><th>Fecha</th></tr></thead>
+    <tbody>
+      {% for d in detalles %}
+      <tr>
+        <td>{{ d[0] }}</td>
+        <td>{{ d[1] }}</td>
+        <td>{{ d[2] }}</td>
+        <td>{{ '%.2f'|format(d[3]) }}</td>
+        <td>{{ d[4] }}</td>
+        <td>{{ d[5] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+{% endblock %}

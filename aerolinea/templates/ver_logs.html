@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Logs de Auditoria</h3>
+{% if not logs %}
+  <div>No hay logs</div>
+{% else %}
+  <table class="table">
+    <thead><tr><th>ID</th><th>Usuario</th><th>Accion</th><th>Fecha</th></tr></thead>
+    <tbody>
+      {% for l in logs %}
+      <tr><td>{{ l[0] }}</td><td>{{ l[1] }}</td><td>{{ l[2] }}</td><td>{{ l[3] }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+{% endblock %}
